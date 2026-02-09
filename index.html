@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun calendar-based chore tracker for kids — check off chores and watch the weekly allowance grow!">
+  <title>ChoreChart — Kids Chore Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="logo">✨ ChoreChart</h1>
+    </div>
+    <div class="header-center">
+      <button id="btn-prev-week" class="nav-btn" aria-label="Previous week">◀</button>
+      <button id="btn-today" class="nav-btn today-btn">Today</button>
+      <span id="week-label" class="week-label">Feb 9 – Feb 15, 2026</span>
+      <button id="btn-next-week" class="nav-btn" aria-label="Next week">▶</button>
+    </div>
+    <div class="header-right">
+      <div class="child-selector">
+        <label for="child-select" class="sr-only">Select Child</label>
+        <select id="child-select">
+          <option value="">— Select Child —</option>
+        </select>
+      </div>
+      <button id="btn-manage-children" class="action-btn">👤 Manage Kids</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="app-body">
+
+    <!-- Sidebar: Chore Library -->
+    <aside class="sidebar">
+      <div class="sidebar-panel">
+        <h2 class="sidebar-title">📋 Chore Library</h2>
+        <form id="chore-form" class="chore-form" autocomplete="off">
+          <input type="text" id="chore-name" placeholder="Chore name" required>
+          <div class="value-row">
+            <span class="dollar-sign">$</span>
+            <input type="number" id="chore-value" placeholder="0.00" min="0" step="0.25" required>
+          </div>
+          <button type="submit" class="action-btn add-btn" id="btn-add-chore">+ Add Chore</button>
+        </form>
+        <ul id="chore-library" class="chore-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Calendar Grid -->
+    <main class="calendar-area">
+      <div class="calendar-grid" id="calendar-grid">
+        <!-- 7 day columns rendered by JS -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===== ALLOWANCE FOOTER ===== -->
+  <footer class="allowance-bar">
+    <div class="allowance-inner">
+      <span class="allowance-label">This Week's Allowance</span>
+      <span class="allowance-amount" id="allowance-amount">$0.00</span>
+    </div>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Manage Children Modal -->
+  <div class="modal-overlay" id="modal-children" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Manage Kids</h2>
+        <button class="modal-close" id="modal-children-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="child-form" class="child-form" autocomplete="off">
+          <input type="text" id="child-name" placeholder="Child's name" required>
+          <select id="child-avatar">
+            <option value="😀">😀</option>
+            <option value="😎">😎</option>
+            <option value="🦸">🦸</option>
+            <option value="🧑‍🎨">🧑‍🎨</option>
+            <option value="🧑‍🚀">🧑‍🚀</option>
+            <option value="🦄">🦄</option>
+            <option value="🐶">🐶</option>
+            <option value="🐱">🐱</option>
+            <option value="⭐">⭐</option>
+            <option value="🌈">🌈</option>
+          </select>
+          <button type="submit" class="action-btn add-btn">+ Add</button>
+        </form>
+        <ul id="children-list" class="children-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assign Chore Modal -->
+  <div class="modal-overlay" id="modal-assign" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Assign Chore</h2>
+        <button class="modal-close" id="modal-assign-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="assign-date-label" id="assign-date-label"></p>
+        <ul id="assign-chore-list" class="assign-chore-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="source/app.js"></script>
+</body>
+</html>
