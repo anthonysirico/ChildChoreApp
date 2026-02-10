@@ -37,19 +37,61 @@
   <!-- ===== MAIN LAYOUT ===== -->
   <div class="app-body">
 
-    <!-- Sidebar: Chore Library -->
+    <!-- Sidebar: Bonus Chores -->
     <aside class="sidebar">
       <div class="sidebar-panel">
-        <h2 class="sidebar-title">📋 Chore Library</h2>
-        <form id="chore-form" class="chore-form" autocomplete="off">
-          <input type="text" id="chore-name" placeholder="Chore name" required>
+        <h2 class="sidebar-title">⭐ Bonus Chores</h2>
+        <p class="sidebar-hint">Click a day, then pick a bonus chore to add it</p>
+        <ul id="bonus-chore-list" class="chore-list"></ul>
+      </div>
+
+      <div class="sidebar-panel" style="margin-top: 14px;">
+        <h2 class="sidebar-title">➕ Custom Chore</h2>
+        <form id="custom-chore-form" class="chore-form" autocomplete="off">
+          <input type="text" id="custom-chore-name" placeholder="Chore name" required>
           <div class="value-row">
             <span class="dollar-sign">$</span>
-            <input type="number" id="chore-value" placeholder="0.00" min="0" step="0.25" required>
+            <input type="number" id="custom-chore-value" placeholder="0.00" min="0" step="0.25" required>
           </div>
-          <button type="submit" class="action-btn add-btn" id="btn-add-chore">+ Add Chore</button>
+          <select id="custom-chore-day">
+            <option value="0">Sunday</option>
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4">Thursday</option>
+            <option value="5">Friday</option>
+            <option value="6">Saturday</option>
+          </select>
+          <button type="submit" class="action-btn add-btn">+ Add to Day</button>
         </form>
-        <ul id="chore-library" class="chore-list"></ul>
+      </div>
+
+      <div class="sidebar-panel penalty-panel" style="margin-top: 14px;">
+        <h2 class="sidebar-title">🚨 Penalties</h2>
+        <p class="sidebar-hint">Select a day and log a penalty</p>
+        <select id="penalty-day" class="penalty-day-select">
+          <option value="0">Sunday</option>
+          <option value="1">Monday</option>
+          <option value="2">Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5">Friday</option>
+          <option value="6">Saturday</option>
+        </select>
+        <ul class="penalty-rules">
+          <li>
+            <button class="penalty-btn" data-penalty="grade-d">📉 D Grade</button>
+            <span class="penalty-consequence">3 suicides</span>
+          </li>
+          <li>
+            <button class="penalty-btn" data-penalty="grade-f">📉 F Grade</button>
+            <span class="penalty-consequence">5 suicides</span>
+          </li>
+          <li>
+            <button class="penalty-btn" data-penalty="loki-mess">🐶 Loki mess</button>
+            <span class="penalty-consequence penalty-money">−$3.00</span>
+          </li>
+        </ul>
       </div>
     </aside>
 
@@ -67,6 +109,9 @@
     <div class="allowance-inner">
       <span class="allowance-label">This Week's Allowance</span>
       <span class="allowance-amount" id="allowance-amount">$0.00</span>
+      <span class="footer-divider"></span>
+      <span class="suicides-label">Suicides Owed</span>
+      <span class="suicides-amount" id="suicides-amount">0</span>
     </div>
   </footer>
 
@@ -101,11 +146,11 @@
     </div>
   </div>
 
-  <!-- Assign Chore Modal -->
+  <!-- Add Bonus Chore Modal -->
   <div class="modal-overlay" id="modal-assign" hidden>
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2>Assign Chore</h2>
+        <h2>Add Bonus Chore</h2>
         <button class="modal-close" id="modal-assign-close" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
